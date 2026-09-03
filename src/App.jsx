@@ -20,7 +20,6 @@ export default function App() {
   const [language, setLanguage] = useState(getInitialLanguage);
   const content = useMemo(() => translations[language] ?? translations[defaultLanguage], [language]);
   const projects = content.projects ?? translations[defaultLanguage].projects;
-  const heroSummary = content.hero.summary ?? translations[defaultLanguage].hero.summary;
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -49,7 +48,7 @@ export default function App() {
                 {content.hero.signals.map((signal) => <span key={signal}>{signal}</span>)}
               </div>
               <div className="hero-actions" aria-label="Primary actions">
-                <a className="button primary" href="mailto:sokklang168@yahoo.com">
+                <a className="button primary" href="mailto:sokklang999@gmail.com">
                   {content.hero.primaryAction}
                 </a>
                 <a className="button secondary" href="#projects">
@@ -57,16 +56,7 @@ export default function App() {
                 </a>
               </div>
             </div>
-
-            <aside className="hero-card" aria-label="Professional summary">
-              {heroSummary.map((item) => (
-                <div key={item.value}>
-                  <strong>{item.value}</strong>
-                  <span>{item.label}</span>
-                </div>
-              ))}
-            </aside>
-            </div>
+          </div>
         </section>
 
         <section id="about" className="section about-band">
@@ -95,13 +85,17 @@ export default function App() {
             <p className="section-kicker">{content.experience.kicker}</p>
             <h2>{content.experience.title}</h2>
           </div>
-          <article className="feature-panel">
-            <div className="timeline-dot" />
-            <p className="meta">{content.experience.period}</p>
-            <h3>{content.experience.role}</h3>
-            <p className="company">{content.experience.company}</p>
-            <p>{content.experience.details}</p>
-          </article>
+          <div className="experience-list">
+            {(content.experience.items ?? [content.experience]).map((item) => (
+              <article className="feature-panel" key={`${item.period}-${item.role}`}>
+                <div className="timeline-dot" />
+                <p className="meta">{item.period}</p>
+                <h3>{item.role}</h3>
+                <p className="company">{item.company}</p>
+                <p>{item.details}</p>
+              </article>
+            ))}
+          </div>
         </section>
 
         <section id="skills" className="section skills-section">
@@ -123,6 +117,22 @@ export default function App() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section id="interests" className="section interests-section">
+          <div className="section-heading">
+            <p className="section-kicker">{content.interests.kicker}</p>
+            <h2>{content.interests.title}</h2>
+          </div>
+
+          <div className="project-grid interests-grid">
+            {content.interests.items.map((item) => (
+              <article key={item.title}>
+                <h3>{item.title}</h3>
+                <p>{item.details}</p>
+              </article>
+            ))}
           </div>
         </section>
 
@@ -180,9 +190,8 @@ export default function App() {
           <h2>{content.footer.title}</h2>
         </div>
         <div className="footer-actions">
-          <a href="mailto:sokklang168@yahoo.com">sokklang168@yahoo.com</a>
+          <a href="mailto:sokklang999@gmail.com">sokklang999@gmail.com</a>
           <a href="https://github.com/sokklang" target="_blank" rel="noreferrer">GitHub</a>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
         </div>
       </footer>
     </>

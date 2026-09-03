@@ -53,7 +53,7 @@ function drawCanvasFallback(canvas, prefersReducedMotion) {
       const x = centerX + Math.cos(node.angle) * node.radius * 1.5;
       const y = centerY + Math.sin(node.angle * 1.4) * node.radius;
 
-      context.fillStyle = index % 6 === 0 ? "#e3aa41" : "#6ef5db";
+      context.fillStyle = index % 6 === 0 ? "#ff365f" : "#39ff88";
       context.beginPath();
       context.arc(x, y, index % 6 === 0 ? 4 : 2.5, 0, Math.PI * 2);
       context.fill();
@@ -62,7 +62,7 @@ function drawCanvasFallback(canvas, prefersReducedMotion) {
         const target = nodes[next];
         const tx = centerX + Math.cos(target.angle) * target.radius * 1.5;
         const ty = centerY + Math.sin(target.angle * 1.4) * target.radius;
-        context.strokeStyle = "rgba(110, 245, 219, 0.16)";
+        context.strokeStyle = "rgba(57, 255, 136, 0.16)";
         context.beginPath();
         context.moveTo(x, y);
         context.lineTo(tx, ty);
@@ -114,9 +114,9 @@ export default function NetworkScene() {
     scene.add(group);
 
     const ambient = new THREE.AmbientLight(0xffffff, 0.54);
-    const key = new THREE.PointLight(0x36d4c3, 3.2, 30);
+    const key = new THREE.PointLight(0x39ff88, 3.4, 30);
     key.position.set(4, 3, 8);
-    const warm = new THREE.PointLight(0xe3aa41, 2.1, 30);
+    const warm = new THREE.PointLight(0xff365f, 2.1, 30);
     warm.position.set(-6, -3, 7);
     scene.add(ambient, key, warm);
 
@@ -124,8 +124,8 @@ export default function NetworkScene() {
     const nodeGeometry = new THREE.SphereGeometry(0.055, 16, 16);
     const nodeMaterial = new THREE.MeshStandardMaterial({
       color: 0xf7fbff,
-      emissive: 0x00a884,
-      emissiveIntensity: 0.52,
+      emissive: 0x39ff88,
+      emissiveIntensity: 0.64,
       roughness: 0.32,
       metalness: 0.18
     });
@@ -150,7 +150,7 @@ export default function NetworkScene() {
     const lineGeometry = new THREE.BufferGeometry();
     lineGeometry.setAttribute("position", new THREE.Float32BufferAttribute(linePositions, 3));
     const lineMaterial = new THREE.LineBasicMaterial({
-      color: 0x6ef5db,
+      color: 0x39ff88,
       transparent: true,
       opacity: 0.2
     });
@@ -158,7 +158,7 @@ export default function NetworkScene() {
 
     const ringGeometry = new THREE.TorusGeometry(3.7, 0.012, 12, 140);
     const ringMaterial = new THREE.MeshBasicMaterial({
-      color: 0xe3aa41,
+      color: 0xff365f,
       transparent: true,
       opacity: 0.42
     });
