@@ -82,21 +82,23 @@ export default function App() {
           </div>
         </section>
 
-        <section id="experience" className="section split-section">
-          <div>
-            <p className="section-kicker">{content.experience.kicker}</p>
-            <h2>{content.experience.title}</h2>
-          </div>
-          <div className="experience-list">
-            {(content.experience.items ?? [content.experience]).map((item) => (
-              <article className="feature-panel" key={`${item.period}-${item.role}`}>
-                <div className="timeline-dot" />
-                <p className="meta">{item.period}</p>
-                <h3>{item.role}</h3>
-                <p className="company">{item.company}</p>
-                <p>{item.details}</p>
-              </article>
-            ))}
+        <section id="experience" className="section">
+          <div className="split-section">
+            <div>
+              <p className="section-kicker">{content.experience.kicker}</p>
+              <h2>{content.experience.title}</h2>
+            </div>
+            <div className="experience-list">
+              {(content.experience.items ?? [content.experience]).map((item) => (
+                <article className="feature-panel" key={`${item.period}-${item.role}`}>
+                  <div className="timeline-dot" />
+                  <p className="meta">{item.period}</p>
+                  <h3>{item.role}</h3>
+                  <p className="company">{item.company}</p>
+                  <p>{item.details}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -192,8 +194,40 @@ export default function App() {
           <h2>{content.footer.title}</h2>
         </div>
         <div className="footer-actions">
-          <a href="mailto:sokklang999@gmail.com">sokklang999@gmail.com</a>
-          <a href="https://github.com/sokklang" target="_blank" rel="noreferrer">GitHub</a>
+          <a
+            className="icon-link"
+            href="mailto:sokklang999@gmail.com"
+            aria-label="Email sokklang999@gmail.com"
+            title="Email sokklang999@gmail.com"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4.75 5h14.5A2.75 2.75 0 0 1 22 7.75v8.5A2.75 2.75 0 0 1 19.25 19H4.75A2.75 2.75 0 0 1 2 16.25v-8.5A2.75 2.75 0 0 1 4.75 5Zm.07 2a.75.75 0 0 0-.45 1.35l7.18 5.39a.75.75 0 0 0 .9 0l7.18-5.39A.75.75 0 0 0 19.18 7H4.82Zm15.18 3.1-6.35 4.76a2.75 2.75 0 0 1-3.3 0L4 10.1v6.15c0 .41.34.75.75.75h14.5c.41 0 .75-.34.75-.75V10.1Z" />
+            </svg>
+          </a>
+          <a
+            className="icon-link"
+            href="https://github.com/sokklang"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="GitHub sokklang"
+            title="GitHub sokklang"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.14-1.1-1.45-1.1-1.45-.9-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.91.83.09-.64.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.57 9.57 0 0 1 12 6.03c.85 0 1.7.11 2.5.33 1.9-1.29 2.74-1.02 2.74-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
+            </svg>
+          </a>
+          <a
+            className="icon-link"
+            href="https://t.me/J3adl30y"
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Telegram @J3adl30y"
+            title="Telegram @J3adl30y"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M21.82 3.27a1.1 1.1 0 0 0-1.13-.18L2.87 10.04c-.78.31-.77 1.43.02 1.71l4.52 1.59 1.74 5.54c.24.77 1.23.98 1.76.37l2.54-2.92 4.62 3.43c.66.49 1.61.1 1.75-.71l3-14.65a1.1 1.1 0 0 0-1-1.13ZM9 12.78l8.84-5.45-6.88 7.24-.27 2.39-1.69-4.18Z" />
+            </svg>
+          </a>
         </div>
       </footer>
     </>

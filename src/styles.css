@@ -398,6 +398,17 @@ h3 {
   background: rgba(57, 255, 136, 0.1);
 }
 
+.footer-actions .icon-link {
+  width: 46px;
+  padding: 0;
+}
+
+.footer-actions .icon-link svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+}
+
 .section {
   position: relative;
   padding: clamp(70px, 9vw, 112px) clamp(20px, 5vw, 56px);
