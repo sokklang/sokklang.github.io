@@ -208,10 +208,20 @@ a {
 }
 
 .hero-scene,
+.binary-rain,
 .hero-grid,
 .hero-overlay {
   position: absolute;
   inset: 0;
+}
+
+.binary-rain {
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: -4;
+  opacity: 0.86;
+  mix-blend-mode: screen;
 }
 
 .hero-scene {
@@ -721,6 +731,10 @@ h3 {
 
   .hero-scene {
     opacity: 0.55;
+  }
+
+  .binary-rain {
+    opacity: 0.62;
   }
 
   .section-grid,

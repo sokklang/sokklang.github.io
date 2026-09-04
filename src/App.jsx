@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import BinaryRain from "./components/BinaryRain.jsx";
 import Header from "./components/Header.jsx";
 import NetworkScene from "./components/NetworkScene.jsx";
 import { translations } from "./data.js";
@@ -36,6 +37,7 @@ export default function App() {
 
       <main>
         <section id="home" className="hero">
+          <BinaryRain />
           <NetworkScene />
           <div className="hero-grid" aria-hidden="true" />
           <div className="hero-overlay" />
