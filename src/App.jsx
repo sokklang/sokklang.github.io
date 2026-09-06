@@ -3,6 +3,7 @@ import BinaryRain from "./components/BinaryRain.jsx";
 import Header from "./components/Header.jsx";
 import NetworkScene from "./components/NetworkScene.jsx";
 import { translations } from "./data.js";
+import futuristicKouprey from "./futuristic_kouprey.png";
 
 const defaultLanguage = "en";
 
@@ -189,7 +190,7 @@ export default function App() {
       </main>
 
       <footer id="contact" className="site-footer">
-        <div>
+        <div className="footer-heading">
           <p className="section-kicker">{content.footer.kicker}</p>
           <h2>{content.footer.title}</h2>
         </div>
@@ -229,6 +230,13 @@ export default function App() {
             </svg>
           </a>
         </div>
+        <img
+          className="footer-kouprey"
+          src={futuristicKouprey}
+          alt="Futuristic kouprey wearing neon-lit cybernetic armor"
+          loading="lazy"
+          decoding="async"
+        />
       </footer>
     </>
   );

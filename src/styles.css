@@ -645,13 +645,28 @@ h3 {
 
 .site-footer {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+  grid-template-areas: "heading artwork" "actions artwork";
   gap: 32px;
   align-items: end;
   padding: clamp(58px, 8vw, 88px) clamp(20px, 5vw, 56px);
   color: #fff;
   background: #010302;
   border-top: 1px solid var(--line);
+}
+
+.footer-heading {
+  grid-area: heading;
+}
+
+.footer-kouprey {
+  grid-area: artwork;
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  align-self: center;
+  justify-self: center;
 }
 
 .site-footer h2 {
@@ -661,7 +676,9 @@ h3 {
 }
 
 .footer-actions {
-  justify-content: flex-end;
+  grid-area: actions;
+  align-self: start;
+  justify-content: flex-start;
   margin-top: 0;
 }
 
@@ -763,6 +780,10 @@ h3 {
 
   .footer-actions {
     justify-content: flex-start;
+  }
+
+  .site-footer {
+    grid-template-areas: "heading" "actions" "artwork";
   }
 }
 
