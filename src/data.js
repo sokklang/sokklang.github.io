@@ -67,15 +67,23 @@ export const translations = {
           period: "June 2022 - May 2023",
           role: "Network Engineer",
           company: "Won Majestic · Sihanoukville",
-          details:
-            "Owned day-to-day IT operations: diagnosed and resolved network incidents, supported Active Directory administration, maintained end-user devices, and kept the access control system running."
+          highlights: [
+            "Diagnosed and resolved network incidents in day-to-day operations.",
+            "Supported Active Directory administration for user accounts and access.",
+            "Provided hands-on support for end-user computers and devices.",
+            "Maintained the access control system and kept it running reliably."
+          ]
         },
         {
           period: "2023 - 2025",
           role: "Freelance Software Developer, AI OCR",
           company: "Independent",
-          details:
-            "Built and improved AI OCR pipelines for client projects: document capture, text recognition, field extraction into structured data, testing against real-world documents, and automation of the surrounding workflows."
+          highlights: [
+            "Built and improved AI OCR pipelines for client projects, from document capture to text recognition.",
+            "Extracted fields from scanned and photographed documents into structured data for downstream systems.",
+            "Tested OCR output against real-world documents and iterated to improve reliability.",
+            "Automated the surrounding workflows to reduce manual document handling."
+          ]
         }
       ]
     },
@@ -223,15 +231,23 @@ export const translations = {
           period: "មិថុនា 2022 - ឧសភា 2023",
           role: "Network Engineer",
           company: "Won Majestic · ក្រុងព្រះសីហនុ",
-          details:
-            "ទទួលខុសត្រូវប្រតិបត្តិការ IT ប្រចាំថ្ងៃ៖ វិភាគ និងដោះស្រាយបញ្ហា network, គាំទ្រការគ្រប់គ្រង Active Directory, ថែទាំឧបករណ៍អ្នកប្រើប្រាស់ និងធានាឱ្យប្រព័ន្ធ access control ដំណើរការជាប្រក្រតី។"
+          highlights: [
+            "វិភាគ និងដោះស្រាយបញ្ហា network ក្នុងប្រតិបត្តិការប្រចាំថ្ងៃ។",
+            "គាំទ្រការគ្រប់គ្រង Active Directory សម្រាប់គណនីអ្នកប្រើប្រាស់ និងសិទ្ធិចូលប្រើ។",
+            "ផ្តល់ការគាំទ្រផ្ទាល់លើកុំព្យូទ័រ និងឧបករណ៍របស់អ្នកប្រើប្រាស់។",
+            "ថែទាំប្រព័ន្ធ access control និងធានាឱ្យវាដំណើរការបានល្អជាប្រចាំ។"
+          ]
         },
         {
           period: "2023 - 2025",
           role: "Freelance Software Developer, AI OCR",
           company: "Freelance",
-          details:
-            "បង្កើត និងកែលម្អ AI OCR pipeline សម្រាប់គម្រោងអតិថិជន៖ document capture, text recognition, ការទាញយក field ទៅជា structured data, ការតេស្តលើឯកសារពិត និង automation លើ workflow ពាក់ព័ន្ធ។"
+          highlights: [
+            "បង្កើត និងកែលម្អ AI OCR pipeline សម្រាប់គម្រោងអតិថិជន ចាប់ពី document capture រហូតដល់ text recognition។",
+            "ទាញយក field ពីឯកសារ scan និងរូបថត ទៅជា structured data សម្រាប់ប្រព័ន្ធបន្ទាប់។",
+            "តេស្តលទ្ធផល OCR លើឯកសារពិត ហើយកែលម្អជាបន្តបន្ទាប់ដើម្បីបង្កើនភាពទុកចិត្តបាន។",
+            "ធ្វើ automation លើ workflow ពាក់ព័ន្ធ ដើម្បីកាត់បន្ថយការដោះស្រាយឯកសារដោយដៃ។"
+          ]
         }
       ]
     },
@@ -379,15 +395,23 @@ export const translations = {
           period: "2022 年 6 月 - 2023 年 5 月",
           role: "网络工程师",
           company: "Won Majestic · 西哈努克港",
-          details:
-            "负责日常 IT 运维：诊断并解决网络故障，协助 Active Directory 管理，维护终端用户设备，并保障门禁系统稳定运行。"
+          highlights: [
+            "在日常运维中诊断并解决网络故障。",
+            "协助 Active Directory 管理，负责用户账户与访问权限。",
+            "为终端用户的电脑和设备提供现场支持。",
+            "维护门禁系统，保障其稳定运行。"
+          ]
         },
         {
           period: "2023 - 2025",
           role: "自由职业软件开发者（AI OCR）",
           company: "自由职业",
-          details:
-            "为客户项目构建并优化 AI OCR 流程：文档采集、文字识别、字段提取与结构化输出、基于真实文档的测试，以及周边流程的自动化。"
+          highlights: [
+            "为客户项目构建并优化 AI OCR 流程，覆盖从文档采集到文字识别的全过程。",
+            "从扫描件和拍摄的文档中提取字段，输出结构化数据供下游系统使用。",
+            "基于真实文档测试 OCR 结果，持续迭代以提升可靠性。",
+            "自动化周边流程，减少人工处理文档的工作量。"
+          ]
         }
       ]
     },

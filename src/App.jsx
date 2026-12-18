@@ -62,6 +62,10 @@ export default function App() {
             <div className="hero-content">
               <p className="eyebrow">{content.hero.eyebrow}</p>
               <h1>{content.hero.title}</h1>
+              {/* Shown only on the printed resume, where the footer is hidden. */}
+              <p className="print-only print-contact">
+                sokklang999@gmail.com · github.com/sokklang · t.me/J3adl30y · sokklang.github.io
+              </p>
               <p className="hero-copy">{content.hero.copy}</p>
               <div className="hero-signals" aria-label={content.hero.signalsLabel}>
                 {content.hero.signals.map((signal) => <span key={signal}>{signal}</span>)}
@@ -112,7 +116,13 @@ export default function App() {
                   <p className="meta">{item.period}</p>
                   <h3>{item.role}</h3>
                   <p className="company">{item.company}</p>
-                  <p>{item.details}</p>
+                  {item.highlights ? (
+                    <ul className="highlights">
+                      {item.highlights.map((point) => <li key={point}>{point}</li>)}
+                    </ul>
+                  ) : (
+                    <p>{item.details}</p>
+                  )}
                 </article>
               ))}
             </div>
