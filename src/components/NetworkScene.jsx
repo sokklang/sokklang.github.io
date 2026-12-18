@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import {
+  AmbientLight,
   BufferGeometry,
   Float32BufferAttribute,
   Group,
@@ -9,7 +10,9 @@ import {
   Matrix4,
   Mesh,
   MeshBasicMaterial,
+  MeshStandardMaterial,
   PerspectiveCamera,
+  PointLight,
   Scene,
   SphereGeometry,
   TorusGeometry,
@@ -75,11 +78,22 @@ export default function NetworkScene() {
     const group = new Group();
     scene.add(group);
 
+    const key = new PointLight(0x39ff88, 3.4, 30);
+    key.position.set(4, 3, 8);
+    const warm = new PointLight(0xff365f, 2.1, 30);
+    warm.position.set(-6, -3, 7);
+    scene.add(new AmbientLight(0xffffff, 0.54), key, warm);
+
     // All nodes in one draw call.
     const points = createNetworkPoints(NODE_COUNT);
     const nodeGeometry = new SphereGeometry(0.055, 10, 8);
-    // Flat colours: calm on a light page, and no lighting cost.
-    const nodeMaterial = new MeshBasicMaterial({ color: 0x2563eb, transparent: true, opacity: 0.75 });
+    const nodeMaterial = new MeshStandardMaterial({
+      color: 0xf7fbff,
+      emissive: 0x39ff88,
+      emissiveIntensity: 0.64,
+      roughness: 0.32,
+      metalness: 0.18
+    });
     const nodes = new InstancedMesh(nodeGeometry, nodeMaterial, NODE_COUNT);
     const matrix = new Matrix4();
     const scale = new Vector3();
@@ -102,11 +116,11 @@ export default function NetworkScene() {
 
     const lineGeometry = new BufferGeometry();
     lineGeometry.setAttribute("position", new Float32BufferAttribute(linePositions, 3));
-    const lineMaterial = new LineBasicMaterial({ color: 0x3b82f6, transparent: true, opacity: 0.18 });
+    const lineMaterial = new LineBasicMaterial({ color: 0x39ff88, transparent: true, opacity: 0.2 });
     group.add(new LineSegments(lineGeometry, lineMaterial));
 
     const ringGeometry = new TorusGeometry(3.7, 0.012, 6, 120);
-    const ringMaterial = new MeshBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.35 });
+    const ringMaterial = new MeshBasicMaterial({ color: 0xff365f, transparent: true, opacity: 0.42 });
     const rings = [0, 1, 2].map((index) => {
       const ring = new Mesh(ringGeometry, ringMaterial);
       ring.rotation.set(index * 0.76, index * 0.58, index * 0.42);
@@ -120,12 +134,10 @@ export default function NetworkScene() {
       pointer.y = (event.clientY / window.innerHeight - 0.5) * 0.35;
     };
 
-    // The scene is only mounted on wide screens; keep it to the right of the text.
     const placeGroup = () => {
-      // Sit the globe in the right third of the hero, clear of the text column.
-      const halfWidth = Math.tan((camera.fov * Math.PI) / 360) * camera.position.z * camera.aspect;
-      group.position.set(halfWidth * 0.6, 0, 0);
-      group.scale.setScalar(Math.min(0.85, halfWidth * 0.1));
+      const wide = window.innerWidth > 900;
+      group.position.set(wide ? 2.25 : 0.85, wide ? 0.15 : 0.95, 0);
+      group.scale.setScalar(wide ? 1.08 : 0.82);
     };
 
     const startedAt = performance.now();

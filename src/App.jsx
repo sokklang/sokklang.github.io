@@ -1,10 +1,10 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
+import BinaryRain from "./components/BinaryRain.jsx";
 import Header from "./components/Header.jsx";
 import { contact, translations } from "./data.js";
 
-// three.js is most of the JavaScript; load it only on wide screens, after first render.
+// three.js is most of the JavaScript; load it after the page has rendered.
 const NetworkScene = lazy(() => import("./components/NetworkScene.jsx"));
-const SCENE_QUERY = "(min-width: 960px)";
 
 const defaultLanguage = "en";
 
@@ -20,19 +20,6 @@ function getInitialLanguage() {
   if (browserLanguage.startsWith("zh")) return "zh";
 
   return defaultLanguage;
-}
-
-function useMediaQuery(query) {
-  const [matches, setMatches] = useState(() => window.matchMedia(query).matches);
-
-  useEffect(() => {
-    const media = window.matchMedia(query);
-    const update = () => setMatches(media.matches);
-    media.addEventListener("change", update);
-    return () => media.removeEventListener("change", update);
-  }, [query]);
-
-  return matches;
 }
 
 function Icon({ name }) {
@@ -54,7 +41,6 @@ export default function App() {
   const [language, setLanguage] = useState(getInitialLanguage);
   const content = useMemo(() => translations[language] ?? translations[defaultLanguage], [language]);
   const { hero, experience, skills, projects, education, ui } = content;
-  const showScene = useMediaQuery(SCENE_QUERY);
 
   useEffect(() => {
     document.documentElement.lang = language;
@@ -94,11 +80,12 @@ export default function App() {
 
       <main id="main" tabIndex={-1}>
         <section id="home" className="hero">
-          {showScene && (
-            <Suspense fallback={null}>
-              <NetworkScene />
-            </Suspense>
-          )}
+          <BinaryRain />
+          <Suspense fallback={null}>
+            <NetworkScene />
+          </Suspense>
+          <div className="hero-grid" aria-hidden="true" />
+          <div className="hero-overlay" aria-hidden="true" />
 
           <div className="container hero-inner">
             <p className="status-pill">
