@@ -1,8 +1,10 @@
-// Prints the site's one-page print layout to dist/resume-<lang>.pdf for each language,
+// Prints the site's one-page print layout to resume-<lang>.pdf for each language,
 // using a locally installed Edge or Chrome. Run after `vite build` (npm run deploy does this).
+// Writes to dist/ (for publishing) and src/public/ (so `npm run dev` can serve them too;
+// without that, the dev server answers /resume-*.pdf with index.html).
 // Override the browser with CHROME_PATH=/path/to/browser.
 import { execFile } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { tmpdir } from "node:os";
 import { extname, join, normalize, resolve } from "node:path";
@@ -13,6 +15,7 @@ const run = promisify(execFile);
 
 const LANGUAGES = ["en", "km", "zh"];
 const dist = resolve(import.meta.dirname, "..", "dist");
+const publicDir = resolve(import.meta.dirname, "..", "src", "public");
 
 const candidates = [
   process.env.CHROME_PATH,
@@ -91,6 +94,7 @@ try {
     const pages = Number(/\/Count (\d+)/.exec(readFileSync(output, "latin1"))?.[1] ?? 0);
     console.log(`resume-${language}.pdf: ${pages} page${pages === 1 ? "" : "s"}`);
     if (pages > 1) console.warn(`  Warning: resume-${language}.pdf is longer than one page.`);
+    copyFileSync(output, join(publicDir, `resume-${language}.pdf`));
   }
 } finally {
   server.close();
