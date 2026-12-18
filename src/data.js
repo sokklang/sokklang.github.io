@@ -1,7 +1,7 @@
 export const languages = [
-  { code: "en", label: "EN", name: "English" },
-  { code: "km", label: "ខ្មែរ", name: "Khmer" },
-  { code: "zh", label: "中文", name: "Chinese" }
+  { code: "en", label: "EN", name: "English", nativeName: "English" },
+  { code: "km", label: "ខ្មែរ", name: "Khmer", nativeName: "ភាសាខ្មែរ" },
+  { code: "zh", label: "中文", name: "Chinese", nativeName: "中文" }
 ];
 
 const baseSkills = [
@@ -165,6 +165,18 @@ export const translations = {
     footer: {
       kicker: "Contact",
       title: "Always open to talking about technology, systems, AI, and useful projects."
+    },
+    ui: {
+      skipToContent: "Skip to content",
+      openMenu: "Open navigation",
+      closeMenu: "Close navigation",
+      primaryNav: "Primary navigation",
+      languageSelector: "Language",
+      primaryActions: "Primary actions",
+      technologies: "technologies",
+      contactLinks: "Contact links",
+      email: "Email",
+      printResume: "Print / Save PDF"
     }
   },
   km: {
@@ -309,6 +321,18 @@ export const translations = {
     footer: {
       kicker: "ទំនាក់ទំនង",
       title: "ខ្ញុំតែងតែរីករាយក្នុងការនិយាយអំពី technology, systems, AI និងគម្រោងដែលមានប្រយោជន៍។"
+    },
+    ui: {
+      skipToContent: "រំលងទៅមាតិកា",
+      openMenu: "បើកម៉ឺនុយ",
+      closeMenu: "បិទម៉ឺនុយ",
+      primaryNav: "ម៉ឺនុយចម្បង",
+      languageSelector: "ភាសា",
+      primaryActions: "សកម្មភាពចម្បង",
+      technologies: "បច្ចេកវិទ្យា",
+      contactLinks: "តំណទំនាក់ទំនង",
+      email: "អ៊ីមែល",
+      printResume: "បោះពុម្ព / រក្សាទុក PDF"
     }
   },
   zh: {
@@ -453,6 +477,18 @@ export const translations = {
     footer: {
       kicker: "联系",
       title: "我一直乐于交流 technology、systems、AI 和有用的项目。"
+    },
+    ui: {
+      skipToContent: "跳到主要内容",
+      openMenu: "打开导航",
+      closeMenu: "关闭导航",
+      primaryNav: "主导航",
+      languageSelector: "语言",
+      primaryActions: "主要操作",
+      technologies: "技术",
+      contactLinks: "联系方式",
+      email: "邮箱",
+      printResume: "打印 / 保存 PDF"
     }
   }
 };

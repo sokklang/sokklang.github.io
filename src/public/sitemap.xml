@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://sokklang.github.io/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sokklang.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://sokklang.github.io/?lang=km"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://sokklang.github.io/?lang=zh"/>
+  </url>
+  <url>
+    <loc>https://sokklang.github.io/?lang=km</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sokklang.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://sokklang.github.io/?lang=km"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://sokklang.github.io/?lang=zh"/>
+  </url>
+  <url>
+    <loc>https://sokklang.github.io/?lang=zh</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sokklang.github.io/"/>
+    <xhtml:link rel="alternate" hreflang="km" href="https://sokklang.github.io/?lang=km"/>
+    <xhtml:link rel="alternate" hreflang="zh" href="https://sokklang.github.io/?lang=zh"/>
+  </url>
+</urlset>

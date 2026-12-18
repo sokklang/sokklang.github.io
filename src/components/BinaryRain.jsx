@@ -1,6 +1,9 @@
 import { useEffect, useRef } from "react";
+import { prefersReducedMotion, startVisibleLoop } from "./visibleLoop.js";
 
 const GLYPHS = ["0", "1"];
+const TRAIL_COLOR = "rgb(57, 255, 136)";
+const HEAD_COLOR = "rgb(242, 255, 247)";
 
 function createColumns(width, height, fontSize) {
   const columnCount = Math.ceil(width / fontSize);
@@ -22,44 +25,24 @@ export default function BinaryRain() {
     const context = canvas?.getContext("2d");
     if (!canvas || !context) return undefined;
 
-    const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reducedMotion = prefersReducedMotion();
     const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    let width = 0;
+    let height = 0;
     let fontSize = 18;
     let columns = [];
-    let frameId = 0;
 
-    const resize = () => {
-      const width = canvas.clientWidth || window.innerWidth;
-      const height = canvas.clientHeight || window.innerHeight;
-
-      canvas.width = Math.floor(width * pixelRatio);
-      canvas.height = Math.floor(height * pixelRatio);
-      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-
-      fontSize = width < 620 ? 14 : 18;
-      context.font = `${fontSize}px "IBM Plex Mono", "Cascadia Code", monospace`;
-      columns = createColumns(width, height, fontSize);
-    };
-
-    const drawDigit = (digit, x, y, alpha, isHead) => {
-      context.fillStyle = isHead
-        ? `rgba(242, 255, 247, ${alpha})`
-        : `rgba(57, 255, 136, ${alpha})`;
-      context.shadowColor = "rgba(57, 255, 136, 0.72)";
-      context.shadowBlur = isHead ? 14 : 7;
-      context.fillText(digit, x, y);
-    };
-
-    const draw = () => {
-      const width = canvas.clientWidth || window.innerWidth;
-      const height = canvas.clientHeight || window.innerHeight;
-
+    const draw = (advance) => {
       context.clearRect(0, 0, width, height);
-      context.textAlign = "center";
-      context.textBaseline = "top";
+
+      // Trails: one fill colour, alpha via globalAlpha, no blur (blur is the costly part).
+      context.shadowBlur = 0;
+      context.fillStyle = TRAIL_COLOR;
+
+      const heads = [];
 
       columns.forEach((column, columnIndex) => {
-        if (!prefersReducedMotion) {
+        if (advance) {
           column.y += column.speed;
           column.phase += 0.018;
         }
@@ -70,29 +53,63 @@ export default function BinaryRain() {
           column.length = 8 + Math.floor(Math.random() * 18);
         }
 
+        const x = column.x + fontSize / 2;
+        const phaseStep = Math.floor(column.phase * 3);
+
         for (let row = 0; row < column.length; row += 1) {
           const y = column.y - row * fontSize;
           if (y < -fontSize || y > height + fontSize) continue;
 
           const flicker = 0.72 + Math.sin(column.phase + row * 0.8) * 0.28;
-          const fade = 1 - row / column.length;
-          const alpha = Math.max(0, fade * flicker * 0.48);
-          const digit = GLYPHS[(columnIndex + row + Math.floor(column.phase * 3)) % 2];
+          const alpha = Math.max(0, (1 - row / column.length) * flicker * 0.48);
+          const digit = GLYPHS[(columnIndex + row + phaseStep) % 2];
 
-          drawDigit(digit, column.x + fontSize / 2, y, alpha, row === 0);
+          if (row === 0) {
+            heads.push(digit, x, y, alpha);
+          } else {
+            context.globalAlpha = alpha;
+            context.fillText(digit, x, y);
+          }
         }
       });
 
-      frameId = requestAnimationFrame(draw);
+      // Only the leading digit of each column glows.
+      context.fillStyle = HEAD_COLOR;
+      context.shadowColor = "rgba(57, 255, 136, 0.72)";
+      context.shadowBlur = 12;
+      for (let index = 0; index < heads.length; index += 4) {
+        context.globalAlpha = heads[index + 3];
+        context.fillText(heads[index], heads[index + 1], heads[index + 2]);
+      }
+      context.globalAlpha = 1;
+    };
+
+    const resize = () => {
+      width = canvas.clientWidth || window.innerWidth;
+      height = canvas.clientHeight || window.innerHeight;
+
+      canvas.width = Math.floor(width * pixelRatio);
+      canvas.height = Math.floor(height * pixelRatio);
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+
+      fontSize = width < 620 ? 14 : 18;
+      context.font = `${fontSize}px "IBM Plex Mono", "Cascadia Code", monospace`;
+      context.textAlign = "center";
+      context.textBaseline = "top";
+      columns = createColumns(width, height, fontSize);
+
+      if (reducedMotion) draw(false);
     };
 
     window.addEventListener("resize", resize);
     resize();
-    draw();
+
+    // Reduced motion: a single static frame, no animation loop.
+    const stopLoop = reducedMotion ? () => {} : startVisibleLoop(canvas, () => draw(true));
 
     return () => {
       window.removeEventListener("resize", resize);
-      cancelAnimationFrame(frameId);
+      stopLoop();
     };
   }, []);
 

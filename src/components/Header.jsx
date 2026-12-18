@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { languages } from "../data.js";
 
-export default function Header({ activeLanguage, navItems, onLanguageChange }) {
+export default function Header({ activeLanguage, navItems, ui, onLanguageChange }) {
   const [isOpen, setIsOpen] = useState(false);
   const [activeId, setActiveId] = useState("");
 
@@ -30,8 +30,9 @@ export default function Header({ activeLanguage, navItems, onLanguageChange }) {
       <button
         className="nav-toggle"
         type="button"
-        aria-label="Open navigation"
+        aria-label={isOpen ? ui.closeMenu : ui.openMenu}
         aria-expanded={isOpen}
+        aria-controls="header-menu"
         onClick={() => setIsOpen((current) => !current)}
       >
         <span />
@@ -39,8 +40,8 @@ export default function Header({ activeLanguage, navItems, onLanguageChange }) {
         <span />
       </button>
 
-      <div className={`header-actions ${isOpen ? "open" : ""}`}>
-        <nav className="site-nav" aria-label="Primary navigation">
+      <div id="header-menu" className={`header-actions ${isOpen ? "open" : ""}`}>
+        <nav className="site-nav" aria-label={ui.primaryNav}>
           {navItems.map((item) => (
             <a
               key={item.href}
@@ -53,13 +54,14 @@ export default function Header({ activeLanguage, navItems, onLanguageChange }) {
           ))}
         </nav>
 
-        <div className="language-switcher" aria-label="Language selector">
+        <div className="language-switcher" role="group" aria-label={ui.languageSelector}>
           {languages.map((language) => (
             <button
               key={language.code}
               className={activeLanguage === language.code ? "active" : ""}
               type="button"
-              aria-label={`Switch to ${language.name}`}
+              lang={language.code}
+              aria-label={language.nativeName}
               aria-pressed={activeLanguage === language.code}
               onClick={() => {
                 onLanguageChange(language.code);

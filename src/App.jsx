@@ -1,13 +1,17 @@
-import { useEffect, useMemo, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import BinaryRain from "./components/BinaryRain.jsx";
 import Header from "./components/Header.jsx";
-import NetworkScene from "./components/NetworkScene.jsx";
 import { translations } from "./data.js";
-import futuristicKouprey from "./futuristic_kouprey.png";
+
+// three.js is most of the JavaScript; load it after the page has rendered.
+const NetworkScene = lazy(() => import("./components/NetworkScene.jsx"));
 
 const defaultLanguage = "en";
 
 function getInitialLanguage() {
+  const urlLanguage = new URLSearchParams(window.location.search).get("lang");
+  if (urlLanguage && translations[urlLanguage]) return urlLanguage;
+
   const savedLanguage = localStorage.getItem("preferredLanguage");
   if (savedLanguage && translations[savedLanguage]) return savedLanguage;
 
@@ -22,24 +26,36 @@ export default function App() {
   const [language, setLanguage] = useState(getInitialLanguage);
   const content = useMemo(() => translations[language] ?? translations[defaultLanguage], [language]);
   const projects = content.projects ?? translations[defaultLanguage].projects;
+  const ui = content.ui ?? translations[defaultLanguage].ui;
 
   useEffect(() => {
     document.documentElement.lang = language;
     localStorage.setItem("preferredLanguage", language);
+
+    // Keep the language in the URL so each version can be linked and indexed.
+    const url = new URL(window.location.href);
+    if (language === defaultLanguage) url.searchParams.delete("lang");
+    else url.searchParams.set("lang", language);
+    window.history.replaceState(null, "", url);
   }, [language]);
 
   return (
     <>
+      <a className="skip-link" href="#main">{ui.skipToContent}</a>
+
       <Header
         activeLanguage={language}
         navItems={content.navItems}
+        ui={ui}
         onLanguageChange={setLanguage}
       />
 
-      <main>
+      <main id="main" tabIndex={-1}>
         <section id="home" className="hero">
           <BinaryRain />
-          <NetworkScene />
+          <Suspense fallback={null}>
+            <NetworkScene />
+          </Suspense>
           <div className="hero-grid" aria-hidden="true" />
           <div className="hero-overlay" />
           <div className="hero-shell">
@@ -50,7 +66,7 @@ export default function App() {
               <div className="hero-signals" aria-label={content.hero.signalsLabel}>
                 {content.hero.signals.map((signal) => <span key={signal}>{signal}</span>)}
               </div>
-              <div className="hero-actions" aria-label="Primary actions">
+              <div className="hero-actions" role="group" aria-label={ui.primaryActions}>
                 <a className="button primary" href="mailto:sokklang999@gmail.com">
                   {content.hero.primaryAction}
                 </a>
@@ -152,7 +168,7 @@ export default function App() {
                 <article key={item.title}>
                   <h3>{item.title}</h3>
                   <p>{item.details}</p>
-                  <div className="project-stack" aria-label={`${item.title} technologies`}>
+                  <div className="project-stack" aria-label={`${item.title} – ${ui.technologies}`}>
                     {item.stack.map((tool) => <span key={tool}>{tool}</span>)}
                   </div>
                 </article>
@@ -190,16 +206,16 @@ export default function App() {
       </main>
 
       <footer id="contact" className="site-footer">
-        <div className="footer-heading">
+        <div>
           <p className="section-kicker">{content.footer.kicker}</p>
           <h2>{content.footer.title}</h2>
         </div>
-        <div className="footer-actions">
+        <div className="footer-actions" role="group" aria-label={ui.contactLinks}>
           <a
             className="icon-link"
             href="mailto:sokklang999@gmail.com"
-            aria-label="Email sokklang999@gmail.com"
-            title="Email sokklang999@gmail.com"
+            aria-label={`${ui.email} sokklang999@gmail.com`}
+            title={`${ui.email} sokklang999@gmail.com`}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <path d="M4.75 5h14.5A2.75 2.75 0 0 1 22 7.75v8.5A2.75 2.75 0 0 1 19.25 19H4.75A2.75 2.75 0 0 1 2 16.25v-8.5A2.75 2.75 0 0 1 4.75 5Zm.07 2a.75.75 0 0 0-.45 1.35l7.18 5.39a.75.75 0 0 0 .9 0l7.18-5.39A.75.75 0 0 0 19.18 7H4.82Zm15.18 3.1-6.35 4.76a2.75 2.75 0 0 1-3.3 0L4 10.1v6.15c0 .41.34.75.75.75h14.5c.41 0 .75-.34.75-.75V10.1Z" />
@@ -229,14 +245,10 @@ export default function App() {
               <path d="M21.82 3.27a1.1 1.1 0 0 0-1.13-.18L2.87 10.04c-.78.31-.77 1.43.02 1.71l4.52 1.59 1.74 5.54c.24.77 1.23.98 1.76.37l2.54-2.92 4.62 3.43c.66.49 1.61.1 1.75-.71l3-14.65a1.1 1.1 0 0 0-1-1.13ZM9 12.78l8.84-5.45-6.88 7.24-.27 2.39-1.69-4.18Z" />
             </svg>
           </a>
+          <button className="button secondary print-button" type="button" onClick={() => window.print()}>
+            {ui.printResume}
+          </button>
         </div>
-        <img
-          className="footer-kouprey"
-          src={futuristicKouprey}
-          alt="Futuristic kouprey wearing neon-lit cybernetic armor"
-          loading="lazy"
-          decoding="async"
-        />
       </footer>
     </>
   );

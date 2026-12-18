@@ -398,6 +398,39 @@ h3 {
   background: rgba(57, 255, 136, 0.1);
 }
 
+.print-button {
+  font: inherit;
+  font-weight: 850;
+  cursor: pointer;
+}
+
+.skip-link {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 200;
+  padding: 10px 16px;
+  color: #001b0b;
+  background: var(--accent);
+  border-radius: 8px;
+  font-weight: 850;
+  transform: translateY(-160%);
+  transition: transform 160ms ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+main:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
 .footer-actions .icon-link {
   width: 46px;
   padding: 0;
@@ -645,28 +678,13 @@ h3 {
 
 .site-footer {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
-  grid-template-areas: "heading artwork" "actions artwork";
+  grid-template-columns: minmax(0, 1fr) auto;
   gap: 32px;
   align-items: end;
   padding: clamp(58px, 8vw, 88px) clamp(20px, 5vw, 56px);
   color: #fff;
   background: #010302;
   border-top: 1px solid var(--line);
-}
-
-.footer-heading {
-  grid-area: heading;
-}
-
-.footer-kouprey {
-  grid-area: artwork;
-  display: block;
-  width: 100%;
-  max-width: 480px;
-  height: auto;
-  align-self: center;
-  justify-self: center;
 }
 
 .site-footer h2 {
@@ -676,9 +694,7 @@ h3 {
 }
 
 .footer-actions {
-  grid-area: actions;
-  align-self: start;
-  justify-content: flex-start;
+  justify-content: flex-end;
   margin-top: 0;
 }
 
@@ -781,10 +797,6 @@ h3 {
   .footer-actions {
     justify-content: flex-start;
   }
-
-  .site-footer {
-    grid-template-areas: "heading" "actions" "artwork";
-  }
 }
 
 @media (max-width: 520px) {
@@ -816,5 +828,144 @@ h3 {
 
   .workflow-list div {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Print / Save as PDF: a plain, ink-friendly resume. */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  body {
+    color: #111;
+    background: #fff;
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+
+  body::before,
+  .site-header,
+  .skip-link,
+  .binary-rain,
+  .hero-scene,
+  .hero-grid,
+  .hero-overlay,
+  .hero::before,
+  .hero-actions,
+  .print-button,
+  .timeline-dot {
+    display: none !important;
+  }
+
+  .hero,
+  .section,
+  .section:nth-of-type(even),
+  .site-footer {
+    min-height: 0;
+    padding: 0 0 14pt;
+    color: #111;
+    background: none;
+    border: 0;
+  }
+
+  *,
+  *::before,
+  *::after {
+    color: #111 !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+
+  .section-grid,
+  .split-section,
+  .skill-layout {
+    grid-template-columns: 1fr;
+    gap: 8pt;
+  }
+
+  .stats-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .stats-row strong {
+    font-size: 13pt;
+  }
+
+  .stats-row div,
+  .feature-panel,
+  .workflow-list div,
+  .education-list article,
+  .project-grid article,
+  .award-list p {
+    padding: 8pt 10pt;
+  }
+
+  .workflow-list span {
+    background: none;
+    border: 1px solid #bbb;
+  }
+
+  h1 {
+    font-size: 24pt;
+  }
+
+  h2,
+  .site-footer h2 {
+    font-size: 13pt;
+  }
+
+  h3 {
+    font-size: 11pt;
+  }
+
+  .stats-row div,
+  .feature-panel,
+  .workflow-list div,
+  .education-list article,
+  .project-grid article,
+  .award-list p,
+  .hero-signals span,
+  .skill-cloud span,
+  .project-stack span {
+    color: #111;
+    background: none;
+    border-color: #bbb;
+    box-shadow: none;
+  }
+
+  article,
+  .feature-panel,
+  .stats-row div {
+    break-inside: avoid;
+  }
+
+  .footer-actions .icon-link {
+    width: auto;
+    padding: 0 8px;
+    color: #111;
+    background: none;
+  }
+
+  .footer-actions .icon-link svg {
+    display: none;
+  }
+
+  .footer-actions .icon-link::after {
+    content: attr(title);
+    font-size: 9.5pt;
+    text-transform: none;
   }
 }
