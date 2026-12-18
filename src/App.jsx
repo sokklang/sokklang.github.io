@@ -266,9 +266,6 @@ export default function App() {
               <path d="M21.82 3.27a1.1 1.1 0 0 0-1.13-.18L2.87 10.04c-.78.31-.77 1.43.02 1.71l4.52 1.59 1.74 5.54c.24.77 1.23.98 1.76.37l2.54-2.92 4.62 3.43c.66.49 1.61.1 1.75-.71l3-14.65a1.1 1.1 0 0 0-1-1.13ZM9 12.78l8.84-5.45-6.88 7.24-.27 2.39-1.69-4.18Z" />
             </svg>
           </a>
-          <button className="button secondary print-button" type="button" onClick={() => window.print()}>
-            {ui.printResume}
-          </button>
         </div>
       </footer>
     </>
