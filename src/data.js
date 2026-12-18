@@ -184,7 +184,8 @@ export const translations = {
       technologies: "technologies",
       contactLinks: "Contact links",
       email: "Email",
-      printResume: "Print / Save PDF"
+      printResume: "Print / Save PDF",
+      downloadResume: "Download Resume (PDF)"
     }
   },
   km: {
@@ -348,7 +349,8 @@ export const translations = {
       technologies: "បច្ចេកវិទ្យា",
       contactLinks: "តំណទំនាក់ទំនង",
       email: "អ៊ីមែល",
-      printResume: "បោះពុម្ព / រក្សាទុក PDF"
+      printResume: "បោះពុម្ព / រក្សាទុក PDF",
+      downloadResume: "ទាញយកប្រវត្តិរូប (PDF)"
     }
   },
   zh: {
@@ -512,7 +514,8 @@ export const translations = {
       technologies: "技术",
       contactLinks: "联系方式",
       email: "邮箱",
-      printResume: "打印 / 保存 PDF"
+      printResume: "打印 / 保存 PDF",
+      downloadResume: "下载简历（PDF）"
     }
   }
 };

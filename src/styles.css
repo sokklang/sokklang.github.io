@@ -398,6 +398,16 @@ h3 {
   background: rgba(57, 255, 136, 0.1);
 }
 
+.download-button {
+  gap: 8px;
+}
+
+.download-button svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
 .print-button {
   font: inherit;
   font-weight: 850;

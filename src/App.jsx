@@ -74,6 +74,17 @@ export default function App() {
                 <a className="button primary" href="mailto:sokklang999@gmail.com">
                   {content.hero.primaryAction}
                 </a>
+                <a
+                  className="button secondary download-button"
+                  href={`/resume-${language}.pdf`}
+                  download={`SOK-Klang-Resume-${language.toUpperCase()}.pdf`}
+                  type="application/pdf"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1ZM5 19a1 1 0 1 0 0 2h14a1 1 0 1 0 0-2H5Z" />
+                  </svg>
+                  {ui.downloadResume}
+                </a>
                 <a className="button secondary" href="#projects">
                   {content.hero.secondaryAction}
                 </a>
