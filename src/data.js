@@ -4,22 +4,22 @@ export const languages = [
   { code: "zh", label: "中文", name: "Chinese", nativeName: "中文" }
 ];
 
+// Ordered by relevance: applied AI first, then software, then infrastructure.
 const baseSkills = [
-  "HTML5",
-  "CSS3",
-  "JavaScript",
-  "React",
   "Machine Learning",
   "AI OCR",
   "Document Processing",
   "Data Extraction",
   "Automation",
-  "Networking",
-  "Homelab",
-  "Self-Hosted Tools",
+  "JavaScript",
+  "React",
+  "HTML & CSS",
   "Git & GitHub",
-  "Troubleshooting",
-  "Active Directory"
+  "Networking",
+  "Active Directory",
+  "Incident Troubleshooting",
+  "Homelab",
+  "Self-Hosted Services"
 ];
 
 export const translations = {
@@ -28,122 +28,122 @@ export const translations = {
       { href: "#about", label: "About" },
       { href: "#experience", label: "Experience" },
       { href: "#skills", label: "Skills" },
-      { href: "#interests", label: "Hobbies" },
-      { href: "#projects", label: "Work" },
+      { href: "#interests", label: "Beyond Work" },
+      { href: "#projects", label: "Projects" },
       { href: "#education", label: "Education" },
       { href: "#contact", label: "Contact" }
     ],
     hero: {
-      eyebrow: "Technology Generalist - Computer Science Graduate",
+      eyebrow: "Software & Infrastructure Engineer · AI OCR · Networks",
       title: "SOK Klang",
       copy:
-        "I am a Cambodian technologist with a broad hands-on background across software, networks, AI OCR, machine learning, and homelab systems. I studied abroad in China on a Chinese Government Scholarship at Tianjin University, then kept building through real infrastructure work and freelance AI projects.",
+        "Cambodian engineer working across software, networks, and applied machine learning. I build AI OCR systems that turn documents into structured data, and I bring an infrastructure mindset from supporting production networks. Computer Science, Tianjin University, on a Chinese Government Scholarship.",
       signalsLabel: "Technical focus",
-      signals: ["Systems", "AI OCR", "Networks", "Homelab"],
+      signals: ["Applied AI", "AI OCR", "Networks", "Infrastructure"],
       summary: [],
-      primaryAction: "Email Me",
-      secondaryAction: "Explore Background"
+      primaryAction: "Get in Touch",
+      secondaryAction: "View Projects"
     },
     about: {
       kicker: "About",
-      title: "I am the kind of person who likes understanding the whole technology stack.",
+      title: "I work across the whole stack, from the network to the model.",
       paragraphs: [
-        "I studied Computer Science abroad in China at Tianjin University with support from the Chinese Government Scholarship. My academic direction focused on machine learning, giving me a strong foundation in data, model thinking, and software problem solving.",
-        "After graduating, I started my first job as a Network Engineer, learning how real systems behave when reliability, troubleshooting, and users matter. From 2023 to 2025, I worked on freelance AI OCR software projects, combining software, document processing, automation, and practical AI.",
-        "This site is not only about one job title. It is a snapshot of my technical background: the kind of person who can move between systems, software, AI tools, networks, and experiments until the problem makes sense."
+        "I studied Computer Science at Tianjin University on a Chinese Government Scholarship, specialising in machine learning. That gave me a solid grounding in data, modelling, and algorithmic problem solving.",
+        "I started my career as a Network Engineer, supporting production infrastructure where uptime and fast troubleshooting directly affected users. From 2023 to 2025 I worked as a freelance developer on AI OCR software: document capture, text recognition, data extraction, and the automation around them.",
+        "I am most effective on problems that cross boundaries. When an issue sits somewhere between the network, the server, the code, and the model, I can trace it end to end and ship a fix that holds up in production."
       ],
       statsLabel: "Background highlights",
       stats: [
-        { value: "Cambodia", label: "Home country" },
-        { value: "TJU", label: "Studied abroad in China" },
-        { value: "2023-25", label: "Freelance AI OCR projects" }
+        { value: "Cambodia", label: "Based in" },
+        { value: "TJU", label: "Computer Science, Tianjin University" },
+        { value: "2023-25", label: "Freelance AI OCR development" }
       ]
     },
     experience: {
       kicker: "Experience",
-      title: "A practical path through networks, software, AI, and real problem solving.",
+      title: "Production networks first, then applied AI software.",
       items: [
         {
           period: "June 2022 - May 2023",
           role: "Network Engineer",
-          company: "Won Majestic - SihanoukVille",
+          company: "Won Majestic · Sihanoukville",
           details:
-            "Started my first professional role after graduation as a Network Engineer, supporting daily operations through network troubleshooting, computer support, Active Directory assistance, and access control system maintenance."
+            "Owned day-to-day IT operations: diagnosed and resolved network incidents, supported Active Directory administration, maintained end-user devices, and kept the access control system running."
         },
         {
           period: "2023 - 2025",
-          role: "Freelance AI OCR Software Developer",
-          company: "Freelance Projects",
+          role: "Freelance Software Developer, AI OCR",
+          company: "Independent",
           details:
-            "Worked on AI OCR software projects involving document capture, text recognition workflows, data extraction, testing, automation, and practical improvements for real-world use cases."
+            "Built and improved AI OCR pipelines for client projects: document capture, text recognition, field extraction into structured data, testing against real-world documents, and automation of the surrounding workflows."
         }
       ]
     },
     skills: {
       kicker: "Skills",
-      title: "A wide technology toolkit across systems, software, AI, and infrastructure.",
+      title: "The toolkit I use across software, AI, and infrastructure.",
       skillsLabel: "Technical skills",
       items: baseSkills,
       workflow: [
-        "Understand the problem from the system level first, then choose the tools that actually fit.",
-        "Build and refine AI OCR processes for recognizing text, extracting useful information, and improving reliability.",
-        "Move comfortably between networks, code, servers, automation, and user needs until the result works in practice."
+        "Start from the system. Understand the constraints and failure modes before choosing tools.",
+        "Measure OCR quality on real documents, then iterate on preprocessing, models, and extraction rules until the results are reliable.",
+        "Own the outcome end to end, across network, server, code, and users, until it works in production and not just in a demo."
       ]
     },
     interests: {
-      kicker: "Hobbies",
-      title: "My curiosity continues through homelab projects and technical experiments.",
+      kicker: "Beyond Work",
+      title: "Where I keep learning: my homelab and side experiments.",
       items: [
         {
-          title: "Homelab Projects",
-          details: "I enjoy experimenting with home servers, networking, virtualization, storage, self-hosted tools, and small infrastructure projects."
+          title: "Homelab",
+          details: "I run a homelab for hands-on practice with servers, networking, virtualization, storage, and self-hosted services."
         },
         {
           title: "AI Experiments",
-          details: "I like exploring machine learning ideas, OCR workflows, and practical automation projects."
+          details: "I prototype machine learning and OCR ideas quickly and turn the useful ones into small automation tools."
         },
         {
-          title: "Technology Learning",
-          details: "I keep learning about systems, software, and emerging tools that can make projects more useful."
+          title: "Continuous Learning",
+          details: "I keep up with systems, software, and new tooling, and adopt only what genuinely improves the work."
         }
       ]
     },
     projects: {
-      kicker: "Technical Work",
-      title: "Selected work and experiments from my technology background.",
+      kicker: "Projects",
+      title: "Selected projects and what they taught me.",
       items: [
         {
-          title: "Personal Background Website",
+          title: "Portfolio Website",
           details:
-            "Built this multilingual React site to present my background, interests, education, technical path, and experiments in one place.",
+            "Trilingual (EN/KM/ZH) React site with a Three.js hero. Code-split the 3D scene to cut initial JavaScript by 63%, paused off-screen animations, and added accessibility, SEO, and a print-ready resume.",
           stack: ["React", "Vite", "Three.js", "Responsive CSS"]
         },
         {
-          title: "AI OCR Freelance Projects",
+          title: "AI OCR Projects (Freelance)",
           details:
-            "Worked on OCR-focused software projects from 2023 to 2025, helping convert scanned or captured documents into usable text and structured data workflows.",
+            "Delivered OCR-based software for clients from 2023 to 2025, converting scanned and photographed documents into clean text and structured data for downstream workflows.",
           stack: ["AI OCR", "Machine Learning", "Document Processing"]
         },
         {
-          title: "Network Engineering Foundation",
+          title: "Network Operations",
           details:
-            "Applied real-world troubleshooting experience from networks, Active Directory, user devices, and access control systems to build practical technical judgment.",
+            "Hands-on incident troubleshooting across networks, Active Directory, end-user devices, and access control. It is the foundation for how I debug systems today.",
           stack: ["Networking", "Active Directory", "Reliability"]
         }
       ]
     },
     education: {
       kicker: "Education",
-      title: "Computer science foundation with international study experience.",
+      title: "A computer science foundation, earned abroad.",
       items: [
         {
           period: "2018 - 2022",
-          title: "Bachelor's Degree of Computer Science",
-          details: "Tianjin University - Machine learning direction - GPA 3.01"
+          title: "Bachelor's Degree in Computer Science",
+          details: "Tianjin University · Machine Learning track"
         },
         {
           period: "2017 - 2018",
-          title: "Chinese Language Preparing Course",
+          title: "Chinese Language Preparatory Program",
           details: "Tianjin University"
         },
         {
@@ -154,17 +154,17 @@ export const translations = {
       ]
     },
     awards: {
-      kicker: "Awards & Certifications",
-      title: "Recognized for academic performance and international study.",
+      kicker: "Awards",
+      title: "Academic recognition.",
       items: [
-        "Diploma Exam - Grade A Award by Prime Minister Hun Sen of Cambodia, 2016",
-        "Chinese Government Scholarship - Tianjin University, China, 2017",
-        "Best Student Award - Chinese Language Preparing Course, Tianjin University, 2018"
+        "Grade A, National High School Diploma Exam · Award from Prime Minister Hun Sen, 2016",
+        "Chinese Government Scholarship · Tianjin University, 2017",
+        "Best Student Award · Chinese Language Preparatory Program, Tianjin University, 2018"
       ]
     },
     footer: {
       kicker: "Contact",
-      title: "Always open to talking about technology, systems, AI, and useful projects."
+      title: "Have a systems, AI, or infrastructure problem worth solving? Let's talk."
     },
     ui: {
       skipToContent: "Skip to content",
@@ -184,118 +184,118 @@ export const translations = {
       { href: "#about", label: "អំពីខ្ញុំ" },
       { href: "#experience", label: "បទពិសោធន៍" },
       { href: "#skills", label: "ជំនាញ" },
-      { href: "#interests", label: "ចំណូលចិត្ត" },
-      { href: "#projects", label: "ការងារ" },
+      { href: "#interests", label: "ចំណាប់អារម្មណ៍" },
+      { href: "#projects", label: "គម្រោង" },
       { href: "#education", label: "ការសិក្សា" },
       { href: "#contact", label: "ទំនាក់ទំនង" }
     ],
     hero: {
-      eyebrow: "អ្នកបច្ចេកវិទ្យា - បញ្ចប់ជំនាញ Computer Science",
+      eyebrow: "វិស្វករ Software និង Infrastructure · AI OCR · Networks",
       title: "SOK Klang",
       copy:
-        "ខ្ញុំជាកូនខ្មែរ ដែលធ្លាប់ធ្វើការជាក់ស្តែងជាមួយ software, network, AI OCR, machine learning និង homelab។ ខ្ញុំបានទៅរៀននៅ Tianjin University ប្រទេសចិន តាមអាហារូបករណ៍រដ្ឋាភិបាលចិន ហើយបន្ទាប់មកបន្តសន្សំបទពិសោធន៍តាមការងារ infrastructure និងគម្រោង AI freelance។",
+        "ខ្ញុំជាវិស្វករកម្ពុជា ដែលធ្វើការលើ software, network និង applied machine learning។ ខ្ញុំអភិវឌ្ឍប្រព័ន្ធ AI OCR ដែលបំប្លែងឯកសារទៅជាទិន្នន័យមានរចនាសម្ព័ន្ធ ហើយមានផ្នត់គំនិតបែប infrastructure ពីបទពិសោធន៍គាំទ្រ network ក្នុង production។ បញ្ចប់ការសិក្សា Computer Science នៅ Tianjin University ក្រោមអាហារូបករណ៍រដ្ឋាភិបាលចិន។",
       signalsLabel: "ផ្នែកដែលខ្ញុំផ្តោត",
-      signals: ["Systems", "AI OCR", "Networks", "Homelab"],
+      signals: ["Applied AI", "AI OCR", "Networks", "Infrastructure"],
       summary: [],
-      primaryAction: "ទាក់ទងតាមអ៊ីមែល",
-      secondaryAction: "មើលប្រវត្តិខ្ញុំ"
+      primaryAction: "ទាក់ទងខ្ញុំ",
+      secondaryAction: "មើលគម្រោង"
     },
     about: {
       kicker: "អំពីខ្ញុំ",
-      title: "ខ្ញុំចូលចិត្តមើលបច្ចេកវិទ្យាជារូបភាពធំ មិនមែនមើលតែមួយផ្នែកតូចៗទេ។",
+      title: "ខ្ញុំធ្វើការគ្រប់ស្រទាប់នៃបច្ចេកវិទ្យា ចាប់ពី network រហូតដល់ model។",
       paragraphs: [
-        "ខ្ញុំបានរៀន Computer Science នៅ Tianjin University ប្រទេសចិន តាមអាហារូបករណ៍រដ្ឋាភិបាលចិន។ ផ្នែកដែលខ្ញុំផ្តោតគឺ machine learning ដែលជួយឱ្យខ្ញុំមានមូលដ្ឋានល្អលើ data, model thinking និងការដោះស្រាយបញ្ហាតាម software។",
-        "ក្រោយបញ្ចប់ការសិក្សា ខ្ញុំចាប់ផ្តើមការងារដំបូងជា Network Engineer។ ចាប់ពីឆ្នាំ 2023 ដល់ 2025 ខ្ញុំក៏បានធ្វើគម្រោង freelance ផ្នែក AI OCR software ដែលពាក់ព័ន្ធនឹង document processing, automation និង AI ដែលប្រើបានជាក់ស្តែង។",
-        "គេហទំព័រនេះមិនមែនបង្ហាញតែតួនាទីការងារមួយទេ។ វាជារូបភាពសង្ខេបពីផ្លូវបច្ចេកទេសរបស់ខ្ញុំ៖ ខ្ញុំអាចបត់បែនរវាង systems, software, AI tools, networks និងការសាកល្បងផ្សេងៗ រហូតដល់យល់បញ្ហា និងរកវិធីធ្វើឱ្យវាដំណើរការ។"
+        "ខ្ញុំបានសិក្សា Computer Science នៅ Tianjin University ក្រោមអាហារូបករណ៍រដ្ឋាភិបាលចិន ដោយឯកទេសលើ machine learning។ វាបានផ្តល់ឱ្យខ្ញុំនូវមូលដ្ឋានរឹងមាំលើ data, modelling និងការដោះស្រាយបញ្ហាតាមបែប algorithm។",
+        "ខ្ញុំចាប់ផ្តើមអាជីពជា Network Engineer ដោយគាំទ្រ infrastructure ក្នុង production ដែល uptime និងការ troubleshoot បានលឿន មានឥទ្ធិពលផ្ទាល់ដល់អ្នកប្រើប្រាស់។ ពីឆ្នាំ 2023 ដល់ 2025 ខ្ញុំធ្វើការជា freelance developer លើ AI OCR software ដែលរួមមាន document capture, text recognition, data extraction និង automation ពាក់ព័ន្ធ។",
+        "ខ្ញុំធ្វើការបានល្អបំផុតលើបញ្ហាដែលឆ្លងកាត់ច្រើនផ្នែក។ នៅពេលបញ្ហាស្ថិតនៅចន្លោះ network, server, code និង model ខ្ញុំអាចតាមដានរកឫសគល់ពីដើមដល់ចប់ ហើយដាក់ដំណោះស្រាយដែលដំណើរការបានរឹងមាំក្នុង production។"
       ],
       statsLabel: "ចំណុចសំខាន់ៗពីប្រវត្តិ",
       stats: [
-        { value: "Cambodia", label: "កូនខ្មែរ" },
-        { value: "TJU", label: "ធ្លាប់សិក្សានៅចិន" },
-        { value: "2023-25", label: "គម្រោង freelance AI OCR" }
+        { value: "Cambodia", label: "ទីតាំង" },
+        { value: "TJU", label: "បរិញ្ញាបត្រ Computer Science, Tianjin University" },
+        { value: "2023-25", label: "ការអភិវឌ្ឍ AI OCR ជា freelance" }
       ]
     },
     experience: {
       kicker: "បទពិសោធន៍",
-      title: "ផ្លូវការងាររបស់ខ្ញុំចាប់ពី network ទៅ software, AI និងការដោះស្រាយបញ្ហាជាក់ស្តែង។",
+      title: "ចាប់ផ្តើមពី production network បន្ទាប់មក applied AI software។",
       items: [
         {
           period: "មិថុនា 2022 - ឧសភា 2023",
           role: "Network Engineer",
-          company: "Won Majestic - SihanoukVille",
+          company: "Won Majestic · ក្រុងព្រះសីហនុ",
           details:
-            "នេះជាការងារដំបូងរបស់ខ្ញុំក្រោយបញ្ចប់ការសិក្សា។ ខ្ញុំបានជួយ support ការងារប្រចាំថ្ងៃ ដូចជា network troubleshooting, computer support, Active Directory និងការថែទាំ access control system។"
+            "ទទួលខុសត្រូវប្រតិបត្តិការ IT ប្រចាំថ្ងៃ៖ វិភាគ និងដោះស្រាយបញ្ហា network, គាំទ្រការគ្រប់គ្រង Active Directory, ថែទាំឧបករណ៍អ្នកប្រើប្រាស់ និងធានាឱ្យប្រព័ន្ធ access control ដំណើរការជាប្រក្រតី។"
         },
         {
           period: "2023 - 2025",
-          role: "Freelance AI OCR Software Developer",
-          company: "Freelance Projects",
+          role: "Freelance Software Developer, AI OCR",
+          company: "Freelance",
           details:
-            "ខ្ញុំបានធ្វើគម្រោង AI OCR software ដែលមានការចាប់យកឯកសារ, text recognition, data extraction, testing, automation និងការកែលម្អ workflow ឱ្យសមនឹងការប្រើប្រាស់ពិត។"
+            "បង្កើត និងកែលម្អ AI OCR pipeline សម្រាប់គម្រោងអតិថិជន៖ document capture, text recognition, ការទាញយក field ទៅជា structured data, ការតេស្តលើឯកសារពិត និង automation លើ workflow ពាក់ព័ន្ធ។"
         }
       ]
     },
     skills: {
       kicker: "ជំនាញ",
-      title: "ជំនាញបច្ចេកទេសដែលគ្របដណ្តប់លើ systems, software, AI និង infrastructure។",
+      title: "ឧបករណ៍ដែលខ្ញុំប្រើលើ software, AI និង infrastructure។",
       skillsLabel: "ជំនាញបច្ចេកទេស",
       items: baseSkills,
       workflow: [
-        "ចាប់ផ្តើមពីការយល់បញ្ហាជាមុនសិន ទើបជ្រើសរើស tool ដែលសមនឹងការងារ។",
-        "បង្កើត និងកែលម្អ AI OCR process សម្រាប់ស្គាល់អក្សរ ទាញយកព័ត៌មាន និងធ្វើឱ្យលទ្ធផលមានភាពទុកចិត្តបានជាងមុន។",
-        "អាចបត់បែនរវាង network, code, server, automation និងតម្រូវការអ្នកប្រើប្រាស់ ដើម្បីធ្វើឱ្យលទ្ធផលប្រើបានពិតប្រាកដ។"
+        "ចាប់ផ្តើមពីប្រព័ន្ធទាំងមូល។ យល់ពីលក្ខខណ្ឌកំណត់ និងចំណុចដែលអាចបរាជ័យ មុននឹងជ្រើសរើស tool។",
+        "វាស់គុណភាព OCR លើឯកសារពិត រួចកែលម្អ preprocessing, model និង extraction rule ជាបន្តបន្ទាប់ រហូតដល់លទ្ធផលអាចទុកចិត្តបាន។",
+        "ទទួលខុសត្រូវលើលទ្ធផលពីដើមដល់ចប់ គ្រប់ផ្នែក network, server, code និងអ្នកប្រើប្រាស់ រហូតវាដំណើរការក្នុង production មិនមែនត្រឹមតែ demo។"
       ]
     },
     interests: {
-      kicker: "ចំណូលចិត្ត",
-      title: "ក្រៅពីការងារ ខ្ញុំនៅតែចូលចិត្តរៀន និងសាកល្បងតាម homelab និងគម្រោងផ្ទាល់ខ្លួន។",
+      kicker: "ចំណាប់អារម្មណ៍",
+      title: "កន្លែងដែលខ្ញុំបន្តរៀន៖ homelab និងការសាកល្បងផ្ទាល់ខ្លួន។",
       items: [
         {
-          title: "Homelab Projects",
-          details: "ខ្ញុំចូលចិត្តលេងជាមួយ home server, networking, virtualization, storage, self-hosted tools និងគម្រោង infrastructure តូចៗ។"
+          title: "Homelab",
+          details: "ខ្ញុំដំណើរការ homelab ផ្ទាល់ខ្លួន ដើម្បីអនុវត្តជាក់ស្តែងលើ server, networking, virtualization, storage និង self-hosted services។"
         },
         {
           title: "AI Experiments",
-          details: "ខ្ញុំចូលចិត្តសាកល្បងគំនិត machine learning, OCR workflow និង automation project ដែលអាចយកទៅប្រើបានពិត។"
+          details: "ខ្ញុំសាកល្បងគំនិត machine learning និង OCR យ៉ាងរហ័ស ហើយបំប្លែងគំនិតដែលមានប្រយោជន៍ទៅជា automation tool តូចៗ។"
         },
         {
-          title: "Technology Learning",
-          details: "ខ្ញុំបន្តរៀនពី systems, software និង tools ថ្មីៗ ដើម្បីធ្វើឱ្យគម្រោងមានប្រយោជន៍ និងប្រើបានកាន់តែល្អ។"
+          title: "ការរៀនសូត្រជាប្រចាំ",
+          details: "ខ្ញុំតាមដាន systems, software និង tooling ថ្មីៗជានិច្ច ហើយយកមកប្រើតែអ្វីដែលពិតជាធ្វើឱ្យការងារប្រសើរឡើង។"
         }
       ]
     },
     projects: {
-      kicker: "ការងារបច្ចេកទេស",
-      title: "ការងារ និងការសាកល្បងខ្លះៗពីផ្លូវបច្ចេកទេសរបស់ខ្ញុំ។",
+      kicker: "គម្រោង",
+      title: "គម្រោងជ្រើសរើស និងមេរៀនដែលខ្ញុំទទួលបាន។",
       items: [
         {
-          title: "Personal Background Website",
+          title: "គេហទំព័រ Portfolio",
           details:
-            "ខ្ញុំបានបង្កើតគេហទំព័រ React ច្រើនភាសានេះ ដើម្បីបង្ហាញប្រវត្តិ ចំណូលចិត្ត ការសិក្សា ផ្លូវបច្ចេកទេស និងការសាកល្បងរបស់ខ្ញុំក្នុងកន្លែងតែមួយ។",
+            "គេហទំព័រ React បីភាសា (EN/KM/ZH) ជាមួយ hero ប្រើ Three.js។ បានធ្វើ code-splitting លើ 3D scene ដែលកាត់បន្ថយ JavaScript ពេលផ្ទុកដំបូងបាន 63% ផ្អាក animation ពេលមិនឃើញលើអេក្រង់ ហើយបន្ថែម accessibility, SEO និង resume សម្រាប់បោះពុម្ព។",
           stack: ["React", "Vite", "Three.js", "Responsive CSS"]
         },
         {
-          title: "AI OCR Freelance Projects",
+          title: "គម្រោង AI OCR (Freelance)",
           details:
-            "ពីឆ្នាំ 2023 ដល់ 2025 ខ្ញុំបានធ្វើគម្រោង OCR ដើម្បីបម្លែងឯកសារ scan ឬ capture ទៅជាអត្ថបទ និង structured data workflow ដែលអាចប្រើបាន។",
+            "ពីឆ្នាំ 2023 ដល់ 2025 បានប្រគល់ software ផ្អែកលើ OCR ជូនអតិថិជន ដើម្បីបំប្លែងឯកសារ scan និងរូបថត ទៅជាអត្ថបទស្អាត និង structured data សម្រាប់ workflow បន្ទាប់។",
           stack: ["AI OCR", "Machine Learning", "Document Processing"]
         },
         {
-          title: "Network Engineering Foundation",
+          title: "Network Operations",
           details:
-            "បទពិសោធន៍ troubleshooting ពី network, Active Directory, user devices និង access control systems បានជួយឱ្យខ្ញុំមានការវិនិច្ឆ័យបច្ចេកទេសកាន់តែជាក់ស្តែង។",
+            "បទពិសោធន៍ troubleshoot ផ្ទាល់លើ network, Active Directory, ឧបករណ៍អ្នកប្រើប្រាស់ និង access control។ នេះជាមូលដ្ឋាននៃរបៀបដែលខ្ញុំ debug ប្រព័ន្ធសព្វថ្ងៃ។",
           stack: ["Networking", "Active Directory", "Reliability"]
         }
       ]
     },
     education: {
       kicker: "ការសិក្សា",
-      title: "មូលដ្ឋាន Computer Science ជាមួយបទពិសោធន៍សិក្សានៅក្រៅប្រទេស។",
+      title: "មូលដ្ឋាន Computer Science ដែលទទួលបានពីការសិក្សានៅបរទេស។",
       items: [
         {
           period: "2018 - 2022",
           title: "បរិញ្ញាបត្រ Computer Science",
-          details: "Tianjin University - ផ្តោតលើ Machine Learning - GPA 3.01"
+          details: "Tianjin University · ឯកទេស Machine Learning"
         },
         {
           period: "2017 - 2018",
@@ -304,23 +304,23 @@ export const translations = {
         },
         {
           period: "2016 - 2017",
-          title: "Foundation Year",
+          title: "ឆ្នាំសិក្សាមូលដ្ឋាន (Foundation Year)",
           details: "វិទ្យាស្ថានបច្ចេកវិទ្យាកម្ពុជា"
         }
       ]
     },
     awards: {
-      kicker: "ពានរង្វាន់ និងវិញ្ញាបនបត្រ",
-      title: "ការទទួលស្គាល់ពីការសិក្សា និងបទពិសោធន៍អន្តរជាតិ។",
+      kicker: "ពានរង្វាន់",
+      title: "ការទទួលស្គាល់ផ្នែកសិក្សា។",
       items: [
-        "ប្រឡងបាក់ឌុបបាននិទ្ទេស A និងទទួលបានរង្វាន់ពីសម្តេច ហ៊ុន សែន ឆ្នាំ 2016",
-        "អាហារូបករណ៍រដ្ឋាភិបាលចិន - Tianjin University, China ឆ្នាំ 2017",
-        "ពានរង្វាន់ Best Student - វគ្គត្រៀមភាសាចិន Tianjin University ឆ្នាំ 2018"
+        "និទ្ទេស A ប្រឡងសញ្ញាបត្រមធ្យមសិក្សាទុតិយភូមិ · ទទួលរង្វាន់ពីសម្តេច ហ៊ុន សែន ឆ្នាំ 2016",
+        "អាហារូបករណ៍រដ្ឋាភិបាលចិន · Tianjin University ឆ្នាំ 2017",
+        "ពានរង្វាន់សិស្សឆ្នើម · វគ្គត្រៀមភាសាចិន Tianjin University ឆ្នាំ 2018"
       ]
     },
     footer: {
       kicker: "ទំនាក់ទំនង",
-      title: "ខ្ញុំតែងតែរីករាយក្នុងការនិយាយអំពី technology, systems, AI និងគម្រោងដែលមានប្រយោជន៍។"
+      title: "មានបញ្ហា systems, AI ឬ infrastructure ដែលចង់ដោះស្រាយមែនទេ? សូមទាក់ទងមកខ្ញុំ។"
     },
     ui: {
       skipToContent: "រំលងទៅមាតិកា",
@@ -340,143 +340,143 @@ export const translations = {
       { href: "#about", label: "关于" },
       { href: "#experience", label: "经历" },
       { href: "#skills", label: "技能" },
-      { href: "#interests", label: "爱好" },
-      { href: "#projects", label: "技术经历" },
+      { href: "#interests", label: "工作之外" },
+      { href: "#projects", label: "项目" },
       { href: "#education", label: "教育" },
       { href: "#contact", label: "联系" }
     ],
     hero: {
-      eyebrow: "技术通才 - 计算机科学毕业生",
+      eyebrow: "软件与基础设施工程师 · AI OCR · 网络",
       title: "SOK Klang",
       copy:
-        "我是一名来自柬埔寨的技术爱好者，拥有软件、网络、AI OCR、机器学习和 homelab 系统方面的实践背景。我曾通过中国政府奖学金在天津大学留学，之后继续在真实基础设施工作和 AI 自由职业项目中积累经验。",
+        "来自柬埔寨的工程师，工作横跨软件开发、网络与应用机器学习。我开发将文档转化为结构化数据的 AI OCR 系统，并具备在生产网络运维中养成的基础设施思维。天津大学计算机科学专业，中国政府奖学金获得者。",
       signalsLabel: "技术方向",
-      signals: ["Systems", "AI OCR", "Networks", "Homelab"],
+      signals: ["应用 AI", "AI OCR", "网络", "基础设施"],
       summary: [],
-      primaryAction: "给我发邮件",
-      secondaryAction: "查看背景"
+      primaryAction: "联系我",
+      secondaryAction: "查看项目"
     },
     about: {
       kicker: "关于",
-      title: "我是那种喜欢理解完整技术栈的人，而不只是一个单一职位标签。",
+      title: "从网络到模型，我关注完整的技术链路。",
       paragraphs: [
-        "我在中国天津大学学习计算机科学，并获得中国政府奖学金支持。我的学习方向偏向机器学习，这让我在数据、模型思维和软件问题解决方面打下了基础。",
-        "毕业后，我的第一份工作是 Network Engineer，在真实系统环境中学习网络排障、基础设施可靠性和用户支持。从 2023 到 2025 年，我参与了自由职业 AI OCR 软件项目，结合软件、文档处理、自动化和实用 AI。",
-        "这个网站不是为了展示某一个职位名称，而是为了展示我的技术背景：我可以在系统、软件、AI 工具、网络和实验项目之间切换，直到把问题理解清楚并做出可用的结果。"
+        "我在天津大学攻读计算机科学，获中国政府奖学金资助，专业方向为机器学习，在数据、建模与算法问题求解方面打下了扎实基础。",
+        "我的职业生涯始于网络工程师，负责支撑生产环境的基础设施，系统可用性与排障效率直接影响用户。2023 至 2025 年，我以自由职业开发者身份参与 AI OCR 软件项目，涵盖文档采集、文字识别、数据提取及相关流程自动化。",
+        "我最擅长处理跨领域的问题：当问题横跨网络、服务器、代码与模型时，我能端到端定位根因，并交付在生产环境中稳定可靠的方案。"
       ],
       statsLabel: "背景亮点",
       stats: [
-        { value: "Cambodia", label: "来自柬埔寨" },
-        { value: "TJU", label: "在中国留学" },
-        { value: "2023-25", label: "AI OCR 自由职业项目" }
+        { value: "Cambodia", label: "所在地" },
+        { value: "TJU", label: "天津大学 计算机科学学士" },
+        { value: "2023-25", label: "AI OCR 自由职业开发" }
       ]
     },
     experience: {
       kicker: "经历",
-      title: "从网络工程到软件、AI 和真实问题解决的实践路径。",
+      title: "先夯实生产网络，再深耕应用 AI 软件。",
       items: [
         {
           period: "2022 年 6 月 - 2023 年 5 月",
-          role: "Network Engineer",
-          company: "Won Majestic - SihanoukVille",
+          role: "网络工程师",
+          company: "Won Majestic · 西哈努克港",
           details:
-            "毕业后的第一份正式工作是 Network Engineer，负责网络排障、电脑支持、Active Directory 协助以及门禁控制系统维护，支持日常业务运行。"
+            "负责日常 IT 运维：诊断并解决网络故障，协助 Active Directory 管理，维护终端用户设备，并保障门禁系统稳定运行。"
         },
         {
           period: "2023 - 2025",
-          role: "Freelance AI OCR Software Developer",
-          company: "Freelance Projects",
+          role: "自由职业软件开发者（AI OCR）",
+          company: "自由职业",
           details:
-            "参与 AI OCR 软件项目，包括文档采集、文字识别流程、数据提取、测试、自动化，以及针对真实使用场景的改进。"
+            "为客户项目构建并优化 AI OCR 流程：文档采集、文字识别、字段提取与结构化输出、基于真实文档的测试，以及周边流程的自动化。"
         }
       ]
     },
     skills: {
       kicker: "技能",
-      title: "覆盖系统、软件、AI 和基础设施的广泛技术工具箱。",
+      title: "横跨软件、AI 与基础设施的技术栈。",
       skillsLabel: "技术技能",
       items: baseSkills,
       workflow: [
-        "先从系统层面理解问题，再选择真正适合的工具。",
-        "构建并改进 AI OCR 流程，用于文字识别、信息提取和可靠性提升。",
-        "能够在网络、代码、服务器、自动化和用户需求之间切换，直到结果真正可用。"
+        "从系统出发：先理清约束条件与故障模式，再选择合适的工具。",
+        "在真实文档上评估 OCR 效果，持续迭代预处理、模型与提取规则，直到结果稳定可靠。",
+        "对结果端到端负责，覆盖网络、服务器、代码与用户，确保在生产环境中可用，而不只是演示可用。"
       ]
     },
     interests: {
-      kicker: "爱好",
-      title: "我的好奇心也延伸到 homelab 和个人技术实验。",
+      kicker: "工作之外",
+      title: "我的持续学习阵地：homelab 与技术实验。",
       items: [
         {
-          title: "Homelab Projects",
-          details: "我喜欢折腾 home server、网络、虚拟化、存储、自托管工具和小型基础设施项目。"
+          title: "Homelab",
+          details: "我搭建并维护个人 homelab，用于服务器、网络、虚拟化、存储和自托管服务的实践。"
         },
         {
-          title: "AI Experiments",
-          details: "我喜欢探索机器学习想法、OCR 工作流和实用自动化项目。"
+          title: "AI 实验",
+          details: "我会快速验证机器学习与 OCR 想法，并把有价值的部分做成小型自动化工具。"
         },
         {
-          title: "Technology Learning",
-          details: "我持续学习系统、软件和新工具，让项目变得更有用。"
+          title: "持续学习",
+          details: "我持续关注系统、软件与新工具，只采用真正能提升工作质量的技术。"
         }
       ]
     },
     projects: {
-      kicker: "技术经历",
-      title: "一些来自我技术背景的工作和实验。",
+      kicker: "项目",
+      title: "精选项目及收获。",
       items: [
         {
-          title: "Personal Background Website",
+          title: "个人作品集网站",
           details:
-            "构建这个多语言 React 网站，用来展示我的背景、爱好、教育经历、技术路径和实验项目。",
+            "支持中、英、柬三语的 React 网站，首页采用 Three.js 动画。通过代码分割将首屏 JavaScript 体积减少 63%，暂停不可见区域的动画，并完善了无障碍、SEO 与可打印简历。",
           stack: ["React", "Vite", "Three.js", "Responsive CSS"]
         },
         {
-          title: "AI OCR Freelance Projects",
+          title: "AI OCR 项目（自由职业）",
           details:
-            "从 2023 到 2025 年参与 OCR 相关软件项目，把扫描或拍摄的文档转换成可用文本和结构化数据流程。",
+            "2023 至 2025 年为客户交付基于 OCR 的软件，将扫描件和拍摄的文档转换为干净的文本与结构化数据，供下游流程使用。",
           stack: ["AI OCR", "Machine Learning", "Document Processing"]
         },
         {
-          title: "Network Engineering Foundation",
+          title: "网络运维",
           details:
-            "把网络、Active Directory、用户设备和门禁系统的真实排障经验，转化为实用的技术判断力。",
+            "在网络、Active Directory、终端设备和门禁系统方面积累的一线排障经验，奠定了我如今排查系统问题的方法。",
           stack: ["Networking", "Active Directory", "Reliability"]
         }
       ]
     },
     education: {
       kicker: "教育",
-      title: "计算机科学基础，以及国际留学经历。",
+      title: "在海外打下的计算机科学基础。",
       items: [
         {
           period: "2018 - 2022",
-          title: "计算机科学学士学位",
-          details: "天津大学 - 机器学习方向 - GPA 3.01"
+          title: "计算机科学学士",
+          details: "天津大学 · 机器学习方向"
         },
         {
           period: "2017 - 2018",
-          title: "汉语预科课程",
+          title: "汉语预科",
           details: "天津大学"
         },
         {
           period: "2016 - 2017",
-          title: "Foundation Year",
+          title: "基础年课程",
           details: "柬埔寨理工学院"
         }
       ]
     },
     awards: {
-      kicker: "奖项与证书",
-      title: "因学业表现和国际学习经历获得认可。",
+      kicker: "荣誉",
+      title: "学业荣誉。",
       items: [
-        "Diploma Exam - Grade A Award by Prime Minister Hun Sen of Cambodia, 2016",
-        "Chinese Government Scholarship - Tianjin University, China, 2017",
-        "Best Student Award - Chinese Language Preparing Course, Tianjin University, 2018"
+        "柬埔寨全国高中毕业考试 A 等 · 获洪森首相颁奖，2016",
+        "中国政府奖学金 · 天津大学，2017",
+        "优秀学生奖 · 天津大学汉语预科，2018"
       ]
     },
     footer: {
       kicker: "联系",
-      title: "我一直乐于交流 technology、systems、AI 和有用的项目。"
+      title: "有值得解决的系统、AI 或基础设施问题？欢迎联系我。"
     },
     ui: {
       skipToContent: "跳到主要内容",
